@@ -17,13 +17,15 @@ export const TabIcons = {
   build: <svg {...P}><path d="M3 21h18M5 21V10l7-5 7 5v11" /><path d="M9 21v-6h6v6" /></svg>,
   menu: <svg {...P}><path d="M4 7h16M4 12h16M4 17h10" /></svg>,
   plus: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden><path d="M12 5v14M5 12h14" /></svg>,
+  /** LBH Shops (marketplace): a shop front with an awning */
+  shop: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M4 10v10h16V10" /><path d="M3 4h18l-1.5 6a2.5 2.5 0 0 1-4.5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-4.5 0Z" /><path d="M10 20v-5h4v5" /></svg>,
 };
 
 export interface TabDef {
   href?: string;
   label: string;
   icon: React.ReactNode;
-  /** the round "+" button in the middle */
+  /** the raised round button in the middle (LBH Shops) */
   book?: boolean;
   badge?: number;
   /** extra paths that count as this tab */
@@ -52,8 +54,9 @@ export function TabBar({ tabs, label }: { tabs: TabDef[]; label: string }) {
         {tabs.map((t) => {
           if (t.book)
             return (
-              <Link key="book" href={t.href!} className="ws-tab-book" aria-label={t.label} data-testid={t.testId ?? "tab-book"}>
-                {TabIcons.plus}
+              <Link key="book" href={t.href!} className="ws-tab ws-tab-mid" aria-current={t.href === active ? "page" : undefined} data-testid={t.testId ?? "tab-book"}>
+                <span className="ws-tab-book">{t.icon ?? TabIcons.plus}</span>
+                <span>{t.label}</span>
               </Link>
             );
           const inner = (
@@ -82,8 +85,9 @@ export function TabBar({ tabs, label }: { tabs: TabDef[]; label: string }) {
 
 /**
  * Website + customer account tabs.
- * Visitors: Home, Services, Book (+), How it works, Sign in.
- * Customers: Home, Live, Book (+), My build, Services.
+ * Visitors: Home, Services, Shops (raised, middle), How it works, Sign in.
+ * Customers: Home, Live, Shops (raised, middle), My build, Services.
+ * (Book a free call stays on the home page, header and Services.)
  */
 export function SiteTabBar({ initialProfile = null }: { initialProfile?: HeaderProfile | null }) {
   const t = useTranslations("site.tabs");
@@ -94,7 +98,7 @@ export function SiteTabBar({ initialProfile = null }: { initialProfile?: HeaderP
     tabs = [
       { href: "/account", label: t("home"), icon: TabIcons.home, testId: "tab-home" },
       { href: "/account/updates", label: t("live"), icon: TabIcons.live, match: ["/account/photos"], testId: "tab-live" },
-      { href: "/book-a-call", label: t("book"), icon: null, book: true },
+      { href: "/shops", label: t("shops"), icon: TabIcons.shop, book: true, testId: "tab-shops" },
       { href: "/account/progress", label: t("myBuild"), icon: TabIcons.build, match: ["/account/build-account", "/account/projects", "/account/finance"], testId: "tab-mybuild" },
       { href: "/services", label: t("services"), icon: TabIcons.services, testId: "tab-services" },
     ];
@@ -103,7 +107,7 @@ export function SiteTabBar({ initialProfile = null }: { initialProfile?: HeaderP
     tabs = [
       { href: "/", label: t("home"), icon: TabIcons.home, testId: "tab-home" },
       { href: "/services", label: t("services"), icon: TabIcons.services, testId: "tab-services" },
-      { href: "/book-a-call", label: t("book"), icon: null, book: true },
+      { href: "/shops", label: t("shops"), icon: TabIcons.shop, book: true, testId: "tab-shops" },
       { href: "/how-it-works", label: t("how"), icon: TabIcons.how, match: ["/about", "/faq"], testId: "tab-how" },
       staffHome
         ? { href: staffHome, label: t("myArea"), icon: TabIcons.user, testId: "tab-account" }
