@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import Image from "next/image";
 import { loadShop, clean } from "@/lib/shops";
+import { shopCoverImage } from "@/config/shops";
 import ShopOrderBuilder from "@/components/shops/ShopOrderBuilder";
 import { FairPromise } from "@/components/shops/ShopBits";
 
@@ -22,16 +24,18 @@ export default async function ShopPage({ params }: { params: Promise<{ locale: s
   const { shop, items } = d;
   return (
     <div data-testid="shop-page">
-      <header className="border-b border-rule">
-        <div className="ds-wrap py-10 md:py-14">
-          <Link href="/shops" className="text-sm font-semibold text-slate hover:text-forest">← {t("back")}</Link>
-          <h1 className="ds-h2 mt-3">{clean(shop.name)}</h1>
-          {shop.area && <p className="ds-lead mt-1">{shop.area}</p>}
+      <header className="relative isolate overflow-hidden bg-charcoal text-white">
+        <Image src={shopCoverImage(shop.slug)} alt="" fill priority sizes="100vw" className="-z-10 object-cover" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/55 to-black/25" />
+        <div className="ds-wrap pb-8 pt-10 md:pb-12 md:pt-24">
+          <Link href="/shops" className="text-sm font-semibold text-white/80 hover:text-white">← {t("back")}</Link>
+          <h1 className="ds-h2 mt-3 text-white">{clean(shop.name)}</h1>
+          {shop.area && <p className="ds-lead mt-1 text-white/85">{shop.area}</p>}
           <p className="mt-3 flex flex-wrap gap-1.5">
             {shop.fair_price_agreed_at && <span className="ds-tag ds-tag-green" data-testid="shop-fair">✓ {t("fair")}</span>}
-            <span className="ds-tag">{t("items", { count: items.length })}</span>
+            <span className="ds-tag bg-white/90">{t("items", { count: items.length })}</span>
           </p>
-          {shop.about && <p className="ds-body mt-4 max-w-2xl">{clean(shop.about)}</p>}
+          {shop.about && <p className="ds-body mt-4 max-w-2xl text-white/90">{clean(shop.about)}</p>}
         </div>
       </header>
       <ShopOrderBuilder

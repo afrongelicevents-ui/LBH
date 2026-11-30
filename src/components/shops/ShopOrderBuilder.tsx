@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useMemo, useState, useTransition } from "react";
+import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { useAuthProfile } from "@/components/auth/useAuthProfile";
 import { placeShopOrder } from "@/app/actions/shops";
 import { formatCents } from "@/lib/money";
-import { SHOP_CATEGORIES, SHOP_ORDER_MAX_LINES } from "@/config/shops";
+import { SHOP_CATEGORIES, SHOP_ORDER_MAX_LINES, shopCatImage } from "@/config/shops";
 
 type Item = { id: string; name: string; category: string; unit: string; price_cents: number; in_stock: boolean; updated_at: string };
 type Cart = { shopId: string; shopName: string; lines: Record<string, number> };
@@ -84,13 +85,21 @@ export default function ShopOrderBuilder({ shop, items }: { shop: { id: string; 
         {groups.length === 0 && <p className="ds-body">{t("noItems")}</p>}
         {groups.map(({ c, list }) => (
           <section key={c} className="mb-8" aria-labelledby={`cat-${c}`}>
-            <h2 id={`cat-${c}`} className="ds-h3">{t(`cat.${c}` as never)}</h2>
+            <h2 id={`cat-${c}`} className="ds-h3 flex items-center gap-3">
+              <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full bg-paper">
+                <Image src={shopCatImage(c)} alt="" fill sizes="40px" className="object-cover" />
+              </span>
+              {t(`cat.${c}` as never)}
+            </h2>
             <ul className="mt-2 divide-y divide-rule border-y border-rule">
               {list.map((i) => {
                 const q = mine[i.id] ?? 0;
                 return (
                   <li key={i.id} className="flex items-center justify-between gap-3 py-3" data-testid="shop-item">
-                    <div className="min-w-0">
+                    <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-[10px] bg-paper md:h-16 md:w-16">
+                      <Image src={shopCatImage(i.category)} alt="" fill sizes="64px" className="object-cover" />
+                    </span>
+                    <div className="min-w-0 flex-1">
                       <p className="font-semibold text-charcoal">{i.name}</p>
                       <p className="text-sm text-slate">
                         {i.unit} · {t("updated", { date: fmtDate(i.updated_at) })}
