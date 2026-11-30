@@ -15,6 +15,16 @@
   "images": { "binding": "IMAGES" },
   // Daily: Build Account renewal reminders + receipt clean-up (was Vercel Cron)
   "triggers": { "crons": ["17 7 * * *"] },
+  // Settings that are not secret (same values as on Vercel). Secrets are set in the
+  // Cloudflare dashboard: SUPABASE_SERVICE_ROLE_KEY, RESEND_API_KEY, CRON_SECRET,
+  // NEXT_PUBLIC_SUPABASE_ANON_KEY (also as a build variable), and later PAYNOW_INTEGRATION_ID / _KEY.
+  "vars": {
+    "NEXT_PUBLIC_SITE_URL": "https://letsbuildhome.co.zw",
+    "NEXT_PUBLIC_SUPABASE_URL": "https://rvufnjygmnpkklovwjfl.supabase.co",
+    "EMAIL_FROM": "Let's Build Home <noreply@letsbuildhome.co.zw>",
+    "PAYNOW_RESULT_URL": "https://letsbuildhome.co.zw/api/paynow/result",
+    "PAYMENTS_TEST_MODE": "true"
+  },
   "observability": { "enabled": true }
   // On the Workers Paid plan, add: "limits": { "cpu_ms": 60000 }
   // (lets slow pages such as PDFs and photo uploads use more CPU time)
