@@ -18,6 +18,6 @@ export const STOCK_PHOTOS: Record<PagePhotoKey, PhotoSource> = {
 
 /** Photo credits (About page). The placeholders are free-licence photos from Pexels. */
 export const PHOTO_CREDITS = [
-  { title: "Placeholder photos (homes, land, building, interiors)", author: "Pexels contributors", licence: "Pexels licence", url: "https://www.pexels.com/license/" },
+  { title: "Placeholder photos (homes, land, building, interiors, shop materials)", author: "Pexels contributors", licence: "Pexels licence", url: "https://www.pexels.com/license/" },
 ];
 export const HAVE_LICENSED_FILES = true;
