@@ -12,7 +12,7 @@
     "db:start": "supabase start",
     "db:reset": "supabase db reset",
     "prebuild": "node scripts/copy-ocr-assets.mjs",
-    "cf:build": "npm run prebuild && CF_BUILD=1 opennextjs-cloudflare build",
+    "cf:build": "npm run prebuild && SWC_NATIVE_BINDING_CACHE_SKIP_SECURITY_CHECK=1 CF_BUILD=1 opennextjs-cloudflare build",
     "cf:preview": "npm run cf:build && opennextjs-cloudflare preview",
     "cf:deploy": "npm run cf:build && opennextjs-cloudflare deploy",
     "cf:typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
