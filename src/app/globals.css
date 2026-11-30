@@ -514,7 +514,7 @@ textarea.ws-input { min-height: 110px; }
 .ws-tab-mid { justify-self: center; }
 .ws-tab-mid .ws-tab-book { margin-top: -22px; margin-bottom: 1px; }
 .ws-tab-book { justify-self: center; width: 50px; height: 50px; border-radius: 17px; background: var(--ws-accent); color: var(--ws-on-accent); display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px color-mix(in srgb, var(--ws-accent) 40%, transparent); }
-.ws-tab-book svg { width: 24px; height: 24px; }
+.ws-tab-book svg, .ws-tab[aria-current="page"] .ws-tab-book svg { width: 24px; height: 24px; color: var(--ws-on-accent); }
 .ws-tab-badge { position: absolute; top: 4px; left: 50%; margin-left: 6px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--ws-danger-strong); color: #fff; font-size: 10px; font-weight: 800; line-height: 18px; text-align: center; }
 .ws-tabs-spacer { height: calc(92px + env(safe-area-inset-bottom)); }
 @media (max-width: 1023px) {
