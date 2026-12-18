@@ -33,10 +33,15 @@ export interface PublicItem {
 const SHOP_COLS = "id, slug, name, area, about, categories, fair_price_agreed_at";
 const ITEM_COLS = "id, shop_id, name, category, unit, price_cents, in_stock, updated_at";
 
+/** Demo shops (slug "test-…") show only where SHOW_TEST_SHOPS=true, i.e. the test site. */
+export const showTestShops = () => process.env.SHOW_TEST_SHOPS === "true";
+export const isTestShop = (slug: string) => slug.startsWith("test-");
+
 export const loadShops = cache(async (): Promise<PublicShop[]> => {
   try {
     const { data } = await anon().from("shops").select(SHOP_COLS).order("name");
-    return (data ?? []) as PublicShop[];
+    const all = (data ?? []) as PublicShop[];
+    return showTestShops() ? all : all.filter((s) => !isTestShop(s.slug));
   } catch {
     return [];
   }
@@ -44,6 +49,7 @@ export const loadShops = cache(async (): Promise<PublicShop[]> => {
 
 export const loadShop = cache(async (slug: string): Promise<{ shop: PublicShop; items: PublicItem[] } | null> => {
   if (!/^[a-z0-9][a-z0-9-]{1,59}$/.test(slug)) return null;
+  if (isTestShop(slug) && !showTestShops()) return null;
   try {
     const db = anon();
     const { data: shop } = await db.from("shops").select(SHOP_COLS).eq("slug", slug).maybeSingle();
@@ -58,7 +64,9 @@ export const loadShop = cache(async (slug: string): Promise<{ shop: PublicShop; 
 /** Items across all approved shops, cheapest first (for comparing). */
 export const loadItems = cache(async (category: string | null, q: string | null): Promise<PublicItem[]> => {
   try {
-    let query = anon().from("shop_items").select(ITEM_COLS).order("price_cents").limit(200);
+    const shops = await loadShops();
+    if (!shops.length) return [];
+    let query = anon().from("shop_items").select(ITEM_COLS).in("shop_id", shops.map((s) => s.id)).order("price_cents").limit(200);
     if (category) query = query.eq("category", category);
     const term = (q ?? "").replace(/[%_,()]/g, " ").trim().slice(0, 60);
     if (term) query = query.ilike("name", `%${term}%`);
@@ -86,7 +94,9 @@ export function slugify(name: string): string {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
     .slice(0, 48);
-  return s.length >= 2 ? s : `shop-${Date.now().toString(36)}`;
+  if (s.length < 2) return `shop-${Date.now().toString(36)}`;
+  // "test-…" is kept for demo shops, so a real shop called "Test …" gets "shop-test-…".
+  return isTestShop(s) ? `shop-${s}`.slice(0, 48) : s;
 }
 
 /** Totals for an order: what the PM may pay now, and whether the client must approve first. */

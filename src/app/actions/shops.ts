@@ -7,7 +7,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { rateLimited } from "@/lib/ratelimit";
 import { alertTeam } from "@/lib/inbox";
 import { formatCents } from "@/lib/money";
-import { clean, newOrderCode, slugify } from "@/lib/shops";
+import { clean, isTestShop, newOrderCode, showTestShops, slugify } from "@/lib/shops";
 import { SHOP_CATEGORIES, SHOP_ORDER_MAX_LINES } from "@/config/shops";
 
 export type ShopResult = { ok: true; code?: string; id?: string } | { ok: false; error: string };
@@ -99,8 +99,9 @@ export async function placeShopOrder(input: { shopId: string; note?: string; lin
     if (!p.success) return { ok: false, error: "invalid" };
     if (await rateLimited(`shop-order:${who.user.id}`, 20, 3600)) return { ok: false, error: "rate" };
     const db = createAdminClient();
-    const { data: shop } = await db.from("shops").select("id, name, status").eq("id", p.data.shopId).maybeSingle();
+    const { data: shop } = await db.from("shops").select("id, slug, name, status").eq("id", p.data.shopId).maybeSingle();
     if (!shop || shop.status !== "approved") return { ok: false, error: "shop" };
+    if (isTestShop(shop.slug) && !showTestShops()) return { ok: false, error: "shop" };
     const ids = Array.from(new Set(p.data.lines.map((l) => l.itemId)));
     const { data: items } = await db.from("shop_items").select("id, name, unit, price_cents, in_stock").eq("shop_id", shop.id).in("id", ids);
     const byId = new Map((items ?? []).map((i) => [i.id, i]));
