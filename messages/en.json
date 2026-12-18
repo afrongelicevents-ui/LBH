@@ -3003,7 +3003,7 @@
       "email": "Email (optional)",
       "cats": "What do you sell?",
       "notes": "Your main items and prices (optional)",
-      "notesPh": "For example: Cement 32.5 50 kg $11.50, common bricks per 1,000 $90",
+      "notesPh": "For example: Cement 32.5 50 kg and its price, common bricks per 1,000 and their price",
       "rulesTitle": "The fair-price rules",
       "r1": "Prices on LBH are the same as for walk-in customers.",
       "r2": "LBH project managers pay at your counter and show an LBH order code.",

@@ -28,3 +28,12 @@ describe("LBH Shops", () => {
     expect(slugify("!!")).toMatch(/^shop-/);
   });
 });
+
+describe("demo shops", () => {
+  it("never gives a real shop a test- slug", async () => {
+    const { slugify, isTestShop } = await import("@/lib/shops");
+    expect(isTestShop(slugify("Test Hardware"))).toBe(false);
+    expect(slugify("Test Hardware")).toBe("shop-test-hardware");
+    expect(slugify("Harare Hardware")).toBe("harare-hardware");
+  });
+});

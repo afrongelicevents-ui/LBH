@@ -23,7 +23,9 @@
     "NEXT_PUBLIC_SUPABASE_URL": "https://rvufnjygmnpkklovwjfl.supabase.co",
     "EMAIL_FROM": "Let's Build Home <noreply@letsbuildhome.co.zw>",
     "PAYNOW_RESULT_URL": "https://letsbuildhome.co.zw/api/paynow/result",
-    "PAYMENTS_TEST_MODE": "true"
+    "PAYMENTS_TEST_MODE": "true",
+    // Demo shops (slug test-…) show on this test site only. Remove when letsbuildhome.co.zw moves here.
+    "SHOW_TEST_SHOPS": "true"
   },
   "observability": { "enabled": true }
   // On the Workers Paid plan, add: "limits": { "cpu_ms": 60000 }
